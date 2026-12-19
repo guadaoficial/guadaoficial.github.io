@@ -147,6 +147,15 @@ h1.logo-h1{background:none!important;filter:none!important;-webkit-text-fill-col
 .logo-link{display:block;line-height:0}
 .logo-mini{width:84px;height:18px;align-self:center;padding:0!important;background:linear-gradient(100deg,#1E5BFF,#3FA8FF 50%,#1438E8);-webkit-mask:url(guada-logo-clash.png) center/contain no-repeat;mask:url(guada-logo-clash.png) center/contain no-repeat;transition:filter .3s}
 .logo-mini:hover{filter:drop-shadow(0 0 8px rgba(80,160,255,.8))}
+
+@font-face{font-family:'Clash Display';src:url(ClashDisplay-Light.woff2) format('woff2');font-weight:300;font-display:swap}
+@font-face{font-family:'Clash Display';src:url(ClashDisplay-Regular.woff2) format('woff2');font-weight:400;font-display:swap}
+/* Títulos: Clash Display liviana, minúscula, azul sutil */
+h2{font:400 clamp(40px,6vw,72px)/1.08 'Clash Display',system-ui,sans-serif!important;font-style:normal!important;text-transform:lowercase;letter-spacing:-.015em;
+ background:linear-gradient(100deg,#2350E4 0%,#3468F8 25%,#2B5CEE 50%,#4078FF 75%,#2350E4 100%)!important;background-size:220% 100%!important;
+ -webkit-background-clip:text!important;background-clip:text!important;
+ animation:azul-suave 18s ease-in-out infinite alternate!important;filter:drop-shadow(0 0 14px rgba(59,118,255,.28))!important}
+@keyframes azul-suave{from{background-position:0% 50%}to{background-position:100% 50%}}
 </style>
 </head>
 <body>
