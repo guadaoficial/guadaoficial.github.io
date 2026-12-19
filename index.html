@@ -123,6 +123,12 @@ nav a{transition:color .3s,text-shadow .3s} nav a:hover{text-shadow:0 0 10px var
 .flecha:hover{color:var(--glow);border-color:var(--glow);box-shadow:0 0 18px rgba(60,196,200,.5)}
 .flecha.prev{left:8px}.flecha.next{right:8px}
 .credito-fotos{text-align:right;font-size:12px;letter-spacing:.08em;color:var(--gris);margin:10px 0 28px}
+.tienda{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.tienda li{padding:0}
+.prod{display:flex;flex-direction:column;gap:6px;padding:28px 16px;text-decoration:none;height:100%}
+.prod-t{letter-spacing:.14em}.prod-s{font-size:12px;letter-spacing:.06em;text-transform:none;color:var(--gris)}
+.prod-c{margin-top:10px;font-size:11px;color:var(--glow)}
+.pronto-k{margin:28px 0 24px!important}
 </style>
 </head>
 <body>
@@ -1256,8 +1262,10 @@ así te quedaste vos
 
 <section id="tienda">
 <h2>Tienda</h2>
-<p class="kicker">La colección de la gira «Los días inmortales». Muy pronto.</p>
-<ul class="merch"><li>Vinilos</li><li>Afiches</li><li>Remeras</li><li>Stickers</li><li>Totes</li><li>Cancioneros</li></ul>
+<p class="kicker">Discos y merch de GUADA, en la tienda de Raso en Bandcamp</p>
+<ul class="merch tienda"><li><a class="prod" href="https://raso.bandcamp.com/album/guada-algo-familiar" target="_blank" rel="noopener"><span class="prod-t">Vinilo</span><span class="prod-s">Algo familiar</span><span class="prod-c">Comprar ↗</span></a></li><li><a class="prod" href="https://raso.bandcamp.com/merch/tote-bag-de-algo-familiar" target="_blank" rel="noopener"><span class="prod-t">Tote bag</span><span class="prod-s">Algo familiar</span><span class="prod-c">Comprar ↗</span></a></li><li><a class="prod" href="https://raso.bandcamp.com/merch/guada-camisetas-de-terraza-de-guadalupe-lvarez-luch-a" target="_blank" rel="noopener"><span class="prod-t">Camisetas</span><span class="prod-s">Terraza</span><span class="prod-c">Comprar ↗</span></a></li><li><a class="prod" href="https://raso.bandcamp.com/merch/guada-camiseta-libro-de-guadalupe-lvarez-luch-a" target="_blank" rel="noopener"><span class="prod-t">Camiseta + libro</span><span class="prod-s">Terraza + «Extranjera»</span><span class="prod-c">Comprar ↗</span></a></li></ul>
+<p class="kicker pronto-k">Muy pronto: afiches, stickers y cancioneros</p>
+<p class="centro"><a class="btn" href="https://raso.bandcamp.com/merch" target="_blank" rel="noopener">Ver todo en Bandcamp</a></p>
 </section>
 
 </div>
