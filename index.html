@@ -117,8 +117,8 @@ nav a{transition:color .3s,text-shadow .3s} nav a:hover{text-shadow:0 0 10px var
 .carrusel{position:relative}
 .pista{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;padding-bottom:4px}
 .pista::-webkit-scrollbar{display:none}
-.pista img{flex:0 0 auto;width:auto!important;max-width:88%;height:clamp(240px,52vh,440px);aspect-ratio:auto;object-fit:cover;scroll-snap-align:center;filter:grayscale(.35) brightness(.85);transition:filter .6s,box-shadow .6s}
-.pista img:hover{filter:none;box-shadow:0 0 40px rgba(185,139,224,.35)}
+.pista img{flex:0 0 auto;width:auto!important;max-width:88%;height:clamp(240px,52vh,440px);aspect-ratio:auto;object-fit:cover;scroll-snap-align:center;transition:box-shadow .6s}
+.pista img:hover{box-shadow:0 0 40px rgba(185,139,224,.35)}
 .flecha{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:48px;height:48px;border-radius:50%;border:1px solid var(--txt);background:rgba(5,5,5,.6);color:var(--txt);font-size:28px;line-height:1;cursor:pointer;transition:box-shadow .3s,color .3s,border-color .3s}
 .flecha:hover{color:var(--glow);border-color:var(--glow);box-shadow:0 0 18px rgba(185,139,224,.5)}
 .flecha.prev{left:8px}.flecha.next{right:8px}
@@ -1249,10 +1249,11 @@ así te quedaste vos
 <div class="carrusel">
 <button class="flecha prev" type="button" aria-label="Foto anterior">‹</button>
 <div class="pista">
-<img src="guada-ring-discos.jpg" alt="GUADA en el ring" loading="lazy">
-<img src="guada-ring-sonrisa.jpg" alt="GUADA sonriendo en el ring" loading="lazy">
-<img src="guada-mirada.jpg" alt="Retrato de GUADA" loading="lazy">
-<img src="guada-ring.jpg" alt="GUADA en el gimnasio de boxeo" loading="lazy">
+<img src="foto-1887.jpg" alt="GUADA sentada en el ring junto a sus guantes rosas" loading="lazy">
+<img src="foto-1784.jpg" alt="GUADA con guantes rosas en un baño empapelado con afiches de boxeo" loading="lazy">
+<img src="foto-1758.jpg" alt="GUADA sonriendo apoyada en las cuerdas del ring" loading="lazy">
+<img src="foto-1321.jpg" alt="GUADA y otra boxeadora con cascos y guantes en el ring" loading="lazy">
+<img src="foto-1226.jpg" alt="GUADA apoyada en las cuerdas, mirando a lo lejos" loading="lazy">
 </div>
 <button class="flecha next" type="button" aria-label="Foto siguiente">›</button>
 </div>
