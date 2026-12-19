@@ -102,13 +102,21 @@ nav a{transition:color .3s,text-shadow .3s} nav a:hover{text-shadow:0 0 10px var
 .gracias{margin-top:28px;font:italic clamp(26px,3.4vw,36px)/1.2 'Instrument Serif',serif;color:var(--glow);text-shadow:0 0 18px rgba(60,196,200,.6);animation:aparece 1.2s ease-out both}
 .disco-link{text-decoration:none;transition:color .3s,text-shadow .3s}.disco-link span{color:var(--glow);font-size:.85em}.disco-link:hover{color:var(--glow);text-shadow:0 0 10px var(--glow)}
 .credito{width:min(100%,760px);margin:10px auto 0;text-align:right;font-size:12px;letter-spacing:.08em;color:var(--gris)}
+.texto{max-width:640px;margin:0 auto}
+.texto-sobre{text-align:center;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--gris);margin:-24px 0 32px}
+.texto-sobre em{font-style:normal;color:var(--glow)}
+.audio{margin:0 0 44px;text-align:center}
+.audio audio{width:100%;max-width:480px;filter:invert(1) hue-rotate(180deg) saturate(.6);opacity:.85;border-radius:30px;box-shadow:0 0 30px rgba(60,196,200,.25)}
+.audio figcaption{margin-top:10px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gris)}
+.texto-cuerpo p{font:italic clamp(21px,2.6vw,27px)/1.45 'Instrument Serif',serif;color:#E6DED2;margin:0 0 .55em}
+.texto-cuerpo .cierre{margin-top:1.4em;font-size:clamp(28px,3.6vw,38px);color:var(--glow);text-shadow:0 0 16px rgba(60,196,200,.55);text-align:center}
 </style>
 </head>
 <body>
 <canvas id="cielo" aria-hidden="true"></canvas>
 <div class="halo" aria-hidden="true"></div>
 <div class="wrap">
-<nav aria-label="Secciones"><a href="#gira">Gira</a><a href="#bio">Bio</a><a href="#video">Video</a><a href="#acordes">Acordes</a><a href="#fotos">Fotos</a><a href="#merch">Merch</a><a href="#contacto">Contacto</a></nav>
+<nav aria-label="Secciones"><a href="#gira">Gira</a><a href="#bio">Bio</a><a href="#textos">Textos</a><a href="#video">Video</a><a href="#acordes">Acordes</a><a href="#fotos">Fotos</a><a href="#merch">Merch</a><a href="#contacto">Contacto</a></nav>
 
 <header class="hero">
 <h1>GUADA</h1>
@@ -148,6 +156,35 @@ nav a{transition:color .3s,text-shadow .3s} nav a:hover{text-shadow:0 0 10px var
 <ul class="disco"><li><span>Mandarinas</span><span class="gris">2005</span></li><li><a class="disco-link" href="https://open.spotify.com/intl-es/album/2lbe9Cg6SgRu1p7vtEfCqg" target="_blank" rel="noopener">Canciones desde mi casa <span aria-hidden="true">↗</span></a><span class="gris">2016</span></li><li><a class="disco-link" href="https://raso.bandcamp.com/album/guada-terraza" target="_blank" rel="noopener">Terraza <span aria-hidden="true">↗</span></a><span class="gris">2021</span></li><li><a class="disco-link" href="https://raso.bandcamp.com/album/guada-guacha" target="_blank" rel="noopener">Guacha <span aria-hidden="true">↗</span></a><span class="gris">2023</span></li><li><a class="disco-link" href="https://raso.bandcamp.com/album/guada-cuero" target="_blank" rel="noopener">CUERO <span aria-hidden="true">↗</span></a><span class="gris">2024</span></li><li><a class="disco-link" href="https://raso.bandcamp.com/album/guada-algo-familiar" target="_blank" rel="noopener">Algo familiar <span aria-hidden="true">↗</span></a><span class="gris">2025</span></li><li><span>Los días inmortales</span><span class="gris">2027</span></li></ul>
 </div>
 </div>
+</section>
+
+<section id="textos">
+<h2>Textos</h2>
+<article class="texto">
+<p class="texto-sobre">Sobre <em>Los días inmortales</em></p>
+<figure class="audio">
+<audio controls preload="metadata" src="los-dias-inmortales-texto.mp3"></audio>
+<figcaption>Narrado por GUADA</figcaption>
+</figure>
+<div class="texto-cuerpo">
+<p>Cómo me gusta el silencio... Y cómo me duele también.</p>
+<p>Me pierdo no escucho bien, me cuesta hablar me cuesta salir de mi casa y dejarlo solo.</p>
+<p>Al silencio, pobre.</p>
+<p>Como si me hubieran dado un golpe. Ese pitido previo a lo que vendrá.</p>
+<p>Una palabra, entonces: rezo, una palabra que me devuelva a la cordura una palabra, salvaje y tierna.</p>
+<p>Practico así, el silencio y el ruido.</p>
+<p>Hay días para golpear, días para cubrirse, dias que no dicen nada y hay días inmortales.</p>
+<p>El miedo a lo nuevo también se entrena.</p>
+<p>Lo nuevo, esa cosa blanca, blanda, extensa...</p>
+<p>Sostener el cuerpo, lo que queda de él, y contar hasta diez.</p>
+<p>1,2, 3, 4</p>
+<p>Nadie improvisa una vida entera. O si?</p>
+<p>5, 6,7</p>
+<p>La precisión también emociona.</p>
+<p>8, 9, 10.</p>
+<p class="cierre">Ningún disco nace invicto.</p>
+</div>
+</article>
 </section>
 
 <section id="video">
