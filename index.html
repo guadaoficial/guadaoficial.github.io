@@ -110,6 +110,8 @@ nav a{transition:color .3s,text-shadow .3s} nav a:hover{text-shadow:0 0 10px var
 .audio figcaption{margin-top:10px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gris)}
 .texto-cuerpo p{font:italic clamp(21px,2.6vw,27px)/1.45 'Instrument Serif',serif;color:#E6DED2;margin:0 0 .55em}
 .texto-cuerpo .cierre{margin-top:1.4em;font-size:clamp(28px,3.6vw,38px);color:var(--glow);text-shadow:0 0 16px rgba(60,196,200,.55);text-align:center}
+.texto-2{margin-top:96px;padding-top:72px;border-top:1px solid var(--linea)}
+.texto-2 .texto-sobre{margin-top:0}
 </style>
 </head>
 <body>
@@ -167,22 +169,44 @@ nav a{transition:color .3s,text-shadow .3s} nav a:hover{text-shadow:0 0 10px var
 <figcaption>Narrado por GUADA</figcaption>
 </figure>
 <div class="texto-cuerpo">
-<p>Cómo me gusta el silencio... Y cómo me duele también.</p>
-<p>Me pierdo no escucho bien, me cuesta hablar me cuesta salir de mi casa y dejarlo solo.</p>
+<p>Cómo me gusta el silencio… Y cómo me duele también.</p>
+<p>Me pierdo, no escucho bien, me cuesta hablar, me cuesta salir de mi casa y dejarlo solo.</p>
 <p>Al silencio, pobre.</p>
 <p>Como si me hubieran dado un golpe. Ese pitido previo a lo que vendrá.</p>
-<p>Una palabra, entonces: rezo, una palabra que me devuelva a la cordura una palabra, salvaje y tierna.</p>
-<p>Practico así, el silencio y el ruido.</p>
-<p>Hay días para golpear, días para cubrirse, dias que no dicen nada y hay días inmortales.</p>
+<p>Una palabra, entonces: rezo, una palabra que me devuelva a la cordura, una palabra salvaje y tierna.</p>
+<p>Practico así el silencio y el ruido.</p>
+<p>Hay días para golpear, días para cubrirse, días que no dicen nada y hay días inmortales.</p>
 <p>El miedo a lo nuevo también se entrena.</p>
-<p>Lo nuevo, esa cosa blanca, blanda, extensa...</p>
+<p>Lo nuevo, esa cosa blanca, blanda, extensa…</p>
 <p>Sostener el cuerpo, lo que queda de él, y contar hasta diez.</p>
-<p>1,2, 3, 4</p>
-<p>Nadie improvisa una vida entera. O si?</p>
-<p>5, 6,7</p>
+<p>1, 2, 3, 4.</p>
+<p>Nadie improvisa una vida entera. ¿O sí?</p>
+<p>5, 6, 7.</p>
 <p>La precisión también emociona.</p>
 <p>8, 9, 10.</p>
 <p class="cierre">Ningún disco nace invicto.</p>
+</div>
+</article>
+<article class="texto texto-2">
+<p class="texto-sobre">Sobre <em>Los días inmortales</em></p>
+<figure class="audio">
+<audio controls preload="metadata" src="los-dias-inmortales-texto-2.mp3"></audio>
+<figcaption>Narrado por GUADA</figcaption>
+</figure>
+<div class="texto-cuerpo">
+<p>Escribir canciones es como entrenar un cuerpo.</p>
+<p>Hay palabras que entran por donde ningún golpe puede.</p>
+<p>Toda canción aprende primero a caer, a doblarse, a fallar.</p>
+<p>O al menos las mías…</p>
+<p>La técnica aparece después de la obsesión.</p>
+<p>O al menos la mía…</p>
+<p>Canto como si boxeara.</p>
+<p>Una ira cálida, una cosa adentro, la posibilidad de ganar o ser derrotada cada vez.</p>
+<p>Canto como si me extinguiera: esquivo, me agacho, paso atrás.</p>
+<p>Canto como si pudiera lanzar diez mil palabras-golpes por minuto.</p>
+<p>Antes de los guantes se usaba cuero en las manos, para golpear limpio y seco.</p>
+<p>Así también canto: como si cada palabra fuera un puño que me mantiene viva.</p>
+<p class="cierre">Una canción termina cuando deja de pedir permiso:<br>cuando se planta en el ring.</p>
 </div>
 </article>
 </section>
@@ -1274,6 +1298,7 @@ if('IntersectionObserver' in window&&!reduce){var io=new IntersectionObserver(fu
  els.forEach(function(el,i){el.classList.add('revela');el.style.transitionDelay=(el.matches('.fecha,.fotos img,.merch li,.acordes details')?(Array.prototype.indexOf.call(el.parentNode.children,el)%10)*70:0)+'ms';io.observe(el);});}
 })();
 if(/[?&]gracias=1/.test(location.search)){var g=document.querySelector('.gracias'),f=document.querySelector('.news form');if(g){g.hidden=false;if(f)f.style.display='none';}history.replaceState(null,'',location.pathname+'#suscribirse');}
+document.addEventListener('play',function(e){document.querySelectorAll('audio').forEach(function(a){if(a!==e.target)a.pause()})},true);
 </script>
 </body>
 </html>
