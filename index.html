@@ -112,13 +112,24 @@ nav a{transition:color .3s,text-shadow .3s} nav a:hover{text-shadow:0 0 10px var
 .texto-cuerpo .cierre{margin-top:1.2em;font-size:clamp(22px,2.6vw,28px);color:var(--glow);text-shadow:0 0 16px rgba(60,196,200,.55);text-align:center}
 .texto-2{margin-top:96px;padding-top:72px;border-top:1px solid var(--linea)}
 .texto-2 .texto-sobre{margin-top:0}
+.vid{margin:0 0 40px}.vid figcaption{margin-top:10px;font-size:13px;color:var(--gris)}
+.carrusel-sec{padding-bottom:120px}
+.carrusel{position:relative}
+.pista{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;padding-bottom:4px}
+.pista::-webkit-scrollbar{display:none}
+.pista img{flex:0 0 auto;width:auto!important;max-width:88%;height:clamp(240px,52vh,440px);aspect-ratio:auto;object-fit:cover;scroll-snap-align:center;filter:grayscale(.35) brightness(.85);transition:filter .6s,box-shadow .6s}
+.pista img:hover{filter:none;box-shadow:0 0 40px rgba(60,196,200,.35)}
+.flecha{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:48px;height:48px;border-radius:50%;border:1px solid var(--txt);background:rgba(5,5,5,.6);color:var(--txt);font-size:28px;line-height:1;cursor:pointer;transition:box-shadow .3s,color .3s,border-color .3s}
+.flecha:hover{color:var(--glow);border-color:var(--glow);box-shadow:0 0 18px rgba(60,196,200,.5)}
+.flecha.prev{left:8px}.flecha.next{right:8px}
+.credito-fotos{text-align:right;font-size:12px;letter-spacing:.08em;color:var(--gris);margin:10px 0 28px}
 </style>
 </head>
 <body>
 <canvas id="cielo" aria-hidden="true"></canvas>
 <div class="halo" aria-hidden="true"></div>
 <div class="wrap">
-<nav aria-label="Secciones"><a href="#gira">Gira</a><a href="#bio">Bio</a><a href="#textos">Textos</a><a href="#video">Video</a><a href="#acordes">Acordes</a><a href="#fotos">Fotos</a><a href="#merch">Merch</a><a href="#contacto">Contacto</a></nav>
+<nav aria-label="Secciones"><a href="#gira">Gira</a><a href="#video">Videos</a><a href="#escuchar">Escuchar</a><a href="#textos">Textos</a><a href="#acordes">Acordes</a><a href="#bio">Bio</a><a href="#tienda">Tienda</a><a href="#contacto">Contacto</a></nav>
 
 <header class="hero">
 <h1>GUADA</h1>
@@ -129,7 +140,7 @@ nav a{transition:color .3s,text-shadow .3s} nav a:hover{text-shadow:0 0 10px var
 </header>
 
 <section id="gira">
-<h2>La gira</h2>
+<h2>Los días de gira 2027</h2>
 <p class="kicker">Nuevo disco en marzo · Gira por España y América Latina</p>
 <ul class="fechas">
 <li class="fecha"><div><p class="dia">04 FEB 2027</p><p>Mister Witt</p></div><p class="lugar">Cartagena, España</p><span class="pronto">Entradas pronto</span></li>
@@ -145,19 +156,18 @@ nav a{transition:color .3s,text-shadow .3s} nav a:hover{text-shadow:0 0 10px var
 </ul>
 </section>
 
-<section id="bio">
-<h2>Bio</h2>
-<div class="bio">
-<img src="guada-bio-guitarra.jpg" alt="GUADA con su guitarra" loading="lazy">
-<div class="txt">
-<p class="lema">Siete discos. Dos orillas. Una sola voz.</p>
-<p>GUADA es Guadalupe Álvarez Luchía, cantautora nacida en Buenos Aires en 1984 y radicada en Madrid desde hace casi veinte años. Su música es porteña de raíz y trasatlántica en la forma: folk alternativo, americana, huaynos, bagualas y canción de autor.</p>
-<p>Nominada a los Premios de la Academia de la Música Española por <em>CUERO</em>, compartió escenario con León Gieco, Jorge Drexler, Ismael Serrano y Liliana Herrero. Es también actriz —trabajó con Pablo Messiez en el Centro Dramático Nacional—, directora de teatro y maestra de canto.</p>
-<p>En marzo de 2027 llega <em>Los días inmortales</em>, su séptimo disco: producido por Lucas Piedra Cueva, editado por Raso y con Kevin Johansen, El Kanka y Quique González como invitados.</p>
-<p class="mini">Discografía</p>
-<ul class="disco"><li><span>Mandarinas</span><span class="gris">2005</span></li><li><a class="disco-link" href="https://open.spotify.com/intl-es/album/2lbe9Cg6SgRu1p7vtEfCqg" target="_blank" rel="noopener">Canciones desde mi casa <span aria-hidden="true">↗</span></a><span class="gris">2016</span></li><li><a class="disco-link" href="https://raso.bandcamp.com/album/guada-terraza" target="_blank" rel="noopener">Terraza <span aria-hidden="true">↗</span></a><span class="gris">2021</span></li><li><a class="disco-link" href="https://raso.bandcamp.com/album/guada-guacha" target="_blank" rel="noopener">Guacha <span aria-hidden="true">↗</span></a><span class="gris">2023</span></li><li><a class="disco-link" href="https://raso.bandcamp.com/album/guada-cuero" target="_blank" rel="noopener">CUERO <span aria-hidden="true">↗</span></a><span class="gris">2024</span></li><li><a class="disco-link" href="https://raso.bandcamp.com/album/guada-algo-familiar" target="_blank" rel="noopener">Algo familiar <span aria-hidden="true">↗</span></a><span class="gris">2025</span></li><li><span>Los días inmortales</span><span class="gris">2027</span></li></ul>
-</div>
-</div>
+<section id="video">
+<h2>Videos</h2>
+<figure class="vid"><div class="video"><iframe src="https://www.youtube-nocookie.com/embed/T0ZYxSE1W5s" title="GUADA — LA VIDA ft. Kevin Johansen" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+<figcaption>LA VIDA ft. Kevin Johansen — videoclip oficial</figcaption></figure>
+<figure class="vid"><div class="video"><iframe src="https://www.youtube-nocookie.com/embed/Z0RVGu_mt3U" title="GUADA — Los días inmortales ft. Quique González" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+<figcaption>LOS DÍAS INMORTALES ft. Quique González — videoclip oficial</figcaption></figure>
+<p class="centro"><a class="btn" href="https://www.youtube.com/@guadaoficialok" target="_blank" rel="noopener">Ver en YouTube</a></p>
+</section>
+
+<section id="escuchar">
+<h2>Escuchar</h2>
+<iframe class="spotify" src="https://open.spotify.com/embed/artist/7DQKTS3zA63QhllsHFT2UN" title="GUADA en Spotify" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
 </section>
 
 <section id="textos">
@@ -209,18 +219,6 @@ nav a{transition:color .3s,text-shadow .3s} nav a:hover{text-shadow:0 0 10px var
 <p class="cierre">Una canción termina cuando deja de pedir permiso:<br>cuando se planta en el ring.</p>
 </div>
 </article>
-</section>
-
-<section id="video">
-<h2>LA VIDA</h2>
-<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/T0ZYxSE1W5s" title="GUADA — LA VIDA ft. Kevin Johansen" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
-<ul class="lista-v">
-<li>LA VIDA ft. Kevin Johansen — videoclip oficial</li>
-<li>LA VIDA — sesión acústica</li>
-<li>LOS DÍAS INMORTALES ft. Quique González — videoclip oficial</li>
-</ul>
-<iframe class="spotify" src="https://open.spotify.com/embed/artist/7DQKTS3zA63QhllsHFT2UN" title="GUADA en Spotify" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
-<p class="centro"><a class="btn" href="https://www.youtube.com/@guadaoficialok" target="_blank" rel="noopener">Ver en YouTube</a></p>
 </section>
 
 <section id="acordes">
@@ -1226,47 +1224,51 @@ así te quedaste vos
 </div>
 </section>
 
-<section id="fotos">
-<h2>Fotos</h2>
-<p class="kicker">Fotografías de Carlos Spottorno</p>
-<div class="fotos">
+<section id="bio">
+<h2>Bio</h2>
+<div class="bio">
+<img src="guada-bio-guitarra.jpg" alt="GUADA con su guitarra" loading="lazy">
+<div class="txt">
+<p class="lema">Siete discos. Dos orillas. Una sola voz.</p>
+<p>GUADA es Guadalupe Álvarez Luchía, cantautora nacida en Buenos Aires en 1984 y radicada en Madrid desde hace casi veinte años. Su música es porteña de raíz y trasatlántica en la forma: folk alternativo, americana, huaynos, bagualas y canción de autor.</p>
+<p>Nominada a los Premios de la Academia de la Música Española por <em>CUERO</em>, compartió escenario con León Gieco, Jorge Drexler, Ismael Serrano y Liliana Herrero. Es también actriz —trabajó con Pablo Messiez en el Centro Dramático Nacional—, directora de teatro y maestra de canto.</p>
+<p>En marzo de 2027 llega <em>Los días inmortales</em>, su séptimo disco: producido por Lucas Piedra Cueva, editado por Raso y con Kevin Johansen, El Kanka y Quique González como invitados.</p>
+<p class="mini">Discografía</p>
+<ul class="disco"><li><span>Mandarinas</span><span class="gris">2005</span></li><li><a class="disco-link" href="https://open.spotify.com/intl-es/album/2lbe9Cg6SgRu1p7vtEfCqg" target="_blank" rel="noopener">Canciones desde mi casa <span aria-hidden="true">↗</span></a><span class="gris">2016</span></li><li><a class="disco-link" href="https://raso.bandcamp.com/album/guada-terraza" target="_blank" rel="noopener">Terraza <span aria-hidden="true">↗</span></a><span class="gris">2021</span></li><li><a class="disco-link" href="https://raso.bandcamp.com/album/guada-guacha" target="_blank" rel="noopener">Guacha <span aria-hidden="true">↗</span></a><span class="gris">2023</span></li><li><a class="disco-link" href="https://raso.bandcamp.com/album/guada-cuero" target="_blank" rel="noopener">CUERO <span aria-hidden="true">↗</span></a><span class="gris">2024</span></li><li><a class="disco-link" href="https://raso.bandcamp.com/album/guada-algo-familiar" target="_blank" rel="noopener">Algo familiar <span aria-hidden="true">↗</span></a><span class="gris">2025</span></li><li><span>Los días inmortales</span><span class="gris">2027</span></li></ul>
+</div>
+</div>
+</section>
+
+<section id="fotos" class="carrusel-sec" aria-label="Fotos">
+<div class="carrusel">
+<button class="flecha prev" type="button" aria-label="Foto anterior">‹</button>
+<div class="pista">
 <img src="guada-ring-discos.jpg" alt="GUADA en el ring" loading="lazy">
 <img src="guada-ring-sonrisa.jpg" alt="GUADA sonriendo en el ring" loading="lazy">
 <img src="guada-mirada.jpg" alt="Retrato de GUADA" loading="lazy">
 <img src="guada-ring.jpg" alt="GUADA en el gimnasio de boxeo" loading="lazy">
 </div>
+<button class="flecha next" type="button" aria-label="Foto siguiente">›</button>
+</div>
+<p class="credito-fotos">Fotografías de Carlos Spottorno</p>
 <p class="centro redes-btn"><a class="btn" href="https://www.instagram.com/guadaoficialok/" target="_blank" rel="noopener">Instagram</a><a class="btn" href="https://www.tiktok.com/@guadaoficial_/" target="_blank" rel="noopener">TikTok</a><a class="btn" href="https://www.youtube.com/@guadaoficialok" target="_blank" rel="noopener">YouTube</a><a class="btn" href="https://open.spotify.com/intl-es/artist/7DQKTS3zA63QhllsHFT2UN" target="_blank" rel="noopener">Spotify</a></p>
 </section>
 
-<section id="merch">
-<h2>Merch</h2>
+<section id="tienda">
+<h2>Tienda</h2>
 <p class="kicker">La colección de la gira «Los días inmortales». Muy pronto.</p>
 <ul class="merch"><li>Vinilos</li><li>Afiches</li><li>Remeras</li><li>Stickers</li><li>Totes</li><li>Cancioneros</li></ul>
 </section>
-</div>
 
-<div class="wrap news" id="suscribirse">
-<h2>Cartas desde la gira</h2>
-<p style="color:#BDB4A8">Fechas nuevas, escritos y alguna que otra confesión. Pocas veces, nunca de más.</p>
-<form action="https://formsubmit.co/holasoyguadaoficial@gmail.com" method="POST">
-<input type="hidden" name="_subject" value="Nueva suscripción — Cartas desde la gira">
-<input type="hidden" name="_template" value="table">
-<input type="hidden" name="_next" value="https://guadaoficial.github.io/?gracias=1#suscribirse">
-<input type="hidden" name="_captcha" value="false">
-<input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
-<label for="mail" style="position:absolute;left:-9999px">Correo electrónico</label>
-<input id="mail" type="email" name="email" placeholder="tu@mail.com" required>
-<button type="submit">Suscribirme</button>
-</form>
-<p class="gracias" role="status" hidden>Gracias. Te escribimos desde la gira.</p>
 </div>
 
 <div class="wrap">
 <footer id="contacto">
 <div class="redes"><a href="https://www.instagram.com/guadaoficialok/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@guadaoficial_/" target="_blank" rel="noopener">TikTok</a><a href="https://www.youtube.com/@guadaoficialok" target="_blank" rel="noopener">YouTube</a><a href="https://open.spotify.com/intl-es/artist/7DQKTS3zA63QhllsHFT2UN" target="_blank" rel="noopener">Spotify</a></div>
-<div><p class="t">Booking y prensa</p><p>Daniela Riso</p><p><a href="mailto:daniela.lafidula@gmail.com">daniela.lafidula@gmail.com</a></p></div>
-<div><p class="t">Sello discográfico</p><p>Raso Estudio · Madrid</p><p><a href="mailto:alan@rasoestudio.com">alan@rasoestudio.com</a> · <a href="mailto:somosraso@gmail.com">somosraso@gmail.com</a></p><p><a href="tel:+34654139868">+34 654 13 98 68</a></p></div>
-<p>Fotografías: Carlos Spottorno</p>
+<div><p class="t">Booking &amp; management</p><p>Alan Quiepó · <a href="mailto:alan@rasoestudio.com">alan@rasoestudio.com</a></p><p>Daniela Riso · <a href="mailto:lafidulaproducciones@gmail.com">lafidulaproducciones@gmail.com</a></p></div>
+<div><p class="t">Prensa</p><p><a href="mailto:somosraso@gmail.com">somosraso@gmail.com</a></p></div>
+<div><p class="t">Sello discográfico</p><p>Raso Estudio · Madrid</p></div>
+<p>Fotografías: Carlos Spottorno<br>Diseño creativo de la página: María Folatelli (<a href="https://www.instagram.com/marufola/" target="_blank" rel="noopener">@marufola</a>)</p>
 <p>© 2027 GUADA</p>
 </footer>
 </div>
@@ -1293,12 +1295,14 @@ requestAnimationFrame(dibuja);
 var h=document.querySelector('.halo');
 if(!reduce&&matchMedia('(pointer:fine)').matches){addEventListener('pointermove',function(ev){h.style.opacity=1;h.style.transform='translate('+ev.clientX+'px,'+ev.clientY+'px)';});document.addEventListener('pointerleave',function(){h.style.opacity=0});}
 // Las secciones aparecen al bajar
-var els=document.querySelectorAll('section, .news, footer, .fecha, .fotos img, .merch li, .acordes details');
+var els=document.querySelectorAll('section, .news, footer, .fecha, .merch li, .acordes details');
 if('IntersectionObserver' in window&&!reduce){var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('visto');io.unobserve(en.target);}})},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
  els.forEach(function(el,i){el.classList.add('revela');el.style.transitionDelay=(el.matches('.fecha,.fotos img,.merch li,.acordes details')?(Array.prototype.indexOf.call(el.parentNode.children,el)%10)*70:0)+'ms';io.observe(el);});}
 })();
-if(/[?&]gracias=1/.test(location.search)){var g=document.querySelector('.gracias'),f=document.querySelector('.news form');if(g){g.hidden=false;if(f)f.style.display='none';}history.replaceState(null,'',location.pathname+'#suscribirse');}
 document.addEventListener('play',function(e){document.querySelectorAll('audio').forEach(function(a){if(a!==e.target)a.pause()})},true);
+(function(){var p=document.querySelector('.pista');if(!p)return;function paso(d){var im=p.querySelector('img');var w=im?im.getBoundingClientRect().width+12:p.clientWidth;var fin=p.scrollLeft+p.clientWidth>=p.scrollWidth-5;if(d>0&&fin)p.scrollTo({left:0});else if(d<0&&p.scrollLeft<5)p.scrollTo({left:p.scrollWidth});else p.scrollBy({left:d*w});}
+document.querySelector('.flecha.prev').onclick=function(){paso(-1)};document.querySelector('.flecha.next').onclick=function(){paso(1)};
+var t=setInterval(function(){paso(1)},5000);p.addEventListener('pointerdown',function(){clearInterval(t)});document.querySelectorAll('.flecha').forEach(function(b){b.addEventListener('click',function(){clearInterval(t)})});})();
 </script>
 </body>
 </html>
