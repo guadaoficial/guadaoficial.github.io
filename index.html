@@ -1231,7 +1231,7 @@ var els=document.querySelectorAll('section, .news, footer, .fecha, .fotos img, .
 if('IntersectionObserver' in window&&!reduce){var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('visto');io.unobserve(en.target);}})},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
  els.forEach(function(el,i){el.classList.add('revela');el.style.transitionDelay=(el.matches('.fecha,.fotos img,.merch li,.acordes details')?(Array.prototype.indexOf.call(el.parentNode.children,el)%10)*70:0)+'ms';io.observe(el);});}
 })();
-if(/[?&]gracias=1/.test(location.search)){var g=document.querySelector('.gracias'),f=document.querySelector('.news form');if(g){g.hidden=false;if(f)f.hidden=true;}history.replaceState(null,'',location.pathname+'#suscribirse');}
+if(/[?&]gracias=1/.test(location.search)){var g=document.querySelector('.gracias'),f=document.querySelector('.news form');if(g){g.hidden=false;if(f)f.style.display='none';}history.replaceState(null,'',location.pathname+'#suscribirse');}
 </script>
 </body>
 </html>
