@@ -99,6 +99,7 @@ h2{transition:text-shadow .8s}
 nav a{transition:color .3s,text-shadow .3s} nav a:hover{text-shadow:0 0 10px var(--glow)}
 @media (prefers-reduced-motion: reduce){*,*::before{animation:none!important;transition:none!important}.revela{opacity:1;transform:none}.halo{display:none}}
 .redes-btn{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.gracias{margin-top:28px;font:italic clamp(26px,3.4vw,36px)/1.2 'Instrument Serif',serif;color:var(--glow);text-shadow:0 0 18px rgba(60,196,200,.6);animation:aparece 1.2s ease-out both}
 </style>
 </head>
 <body>
@@ -1179,18 +1180,20 @@ así te quedaste vos
 </section>
 </div>
 
-<div class="wrap news">
+<div class="wrap news" id="suscribirse">
 <h2>Cartas desde la gira</h2>
 <p style="color:#BDB4A8">Fechas nuevas, escritos y alguna que otra confesión. Pocas veces, nunca de más.</p>
 <form action="https://formsubmit.co/holasoyguadaoficial@gmail.com" method="POST">
 <input type="hidden" name="_subject" value="Nueva suscripción — Cartas desde la gira">
 <input type="hidden" name="_template" value="table">
+<input type="hidden" name="_next" value="https://guadaoficial.github.io/?gracias=1#suscribirse">
 <input type="hidden" name="_captcha" value="false">
 <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
 <label for="mail" style="position:absolute;left:-9999px">Correo electrónico</label>
 <input id="mail" type="email" name="email" placeholder="tu@mail.com" required>
 <button type="submit">Suscribirme</button>
 </form>
+<p class="gracias" role="status" hidden>Gracias. Te escribimos desde la gira.</p>
 </div>
 
 <div class="wrap">
@@ -1228,6 +1231,7 @@ var els=document.querySelectorAll('section, .news, footer, .fecha, .fotos img, .
 if('IntersectionObserver' in window&&!reduce){var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('visto');io.unobserve(en.target);}})},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
  els.forEach(function(el,i){el.classList.add('revela');el.style.transitionDelay=(el.matches('.fecha,.fotos img,.merch li,.acordes details')?(Array.prototype.indexOf.call(el.parentNode.children,el)%10)*70:0)+'ms';io.observe(el);});}
 })();
+if(/[?&]gracias=1/.test(location.search)){var g=document.querySelector('.gracias'),f=document.querySelector('.news form');if(g){g.hidden=false;if(f)f.hidden=true;}history.replaceState(null,'',location.pathname+'#suscribirse');}
 </script>
 </body>
 </html>
