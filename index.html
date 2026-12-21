@@ -18,7 +18,7 @@ html{scroll-behavior:smooth}
 body{margin:0;color:var(--txt);font:15px/1.6 'IBM Plex Mono',ui-monospace,monospace;background-color:#050505;background-image:radial-gradient(1px 1px at 12% 8%,#ffffff88 50%,transparent 51%),radial-gradient(1px 1px at 78% 14%,#ffffff66 50%,transparent 51%),radial-gradient(1px 1px at 40% 33%,#ffffff55 50%,transparent 51%),radial-gradient(1px 1px at 88% 52%,#ffffff77 50%,transparent 51%),radial-gradient(1px 1px at 22% 71%,#ffffff55 50%,transparent 51%),radial-gradient(1px 1px at 63% 88%,#ffffff66 50%,transparent 51%),radial-gradient(1.5px 1.5px at 54% 4%,#ffffff99 50%,transparent 51%),radial-gradient(1px 1px at 5% 45%,#ffffff66 50%,transparent 51%);background-size:420px 420px}
 a{color:var(--txt)} a:hover{color:var(--glow)}
 p{margin:0}
-.wrap{max-width:960px;margin:0 auto;padding:0 clamp(20px,5vw,48px)}
+.wrap{max-width:min(1280px,100%);margin:0 auto;padding:0 clamp(20px,5vw,64px)}
 nav{display:flex;flex-wrap:wrap;justify-content:center;gap:0 26px;padding:24px 0;font-size:12px;letter-spacing:.18em;text-transform:uppercase}
 nav a{text-decoration:none;padding:12px 0}
 .hero{padding:48px 0 96px;text-align:center}
@@ -178,6 +178,18 @@ h2{font:400 clamp(40px,6vw,72px)/1.08 'Clash Display',system-ui,sans-serif!impor
 .arriba.ver{opacity:1;pointer-events:auto;transform:none}
 .arriba:hover{box-shadow:0 0 18px rgba(43,43,255,.7);color:#fff}
 .hero .foto{width:min(100%,640px)!important}.hero .foto img{aspect-ratio:1/1!important}.hero .credito{width:min(100%,640px)}
+
+/* Ancho en computadora */
+.videos-grid{display:grid;grid-template-columns:1fr;gap:32px}
+@media (min-width:1000px){.videos-grid{grid-template-columns:1fr 1fr}.videos-grid .vid{margin:0}}
+.spotify-caja iframe{width:100%;height:380px;border:0;border-radius:12px}
+@media (min-width:1000px){
+ .fechas{font-size:16px}
+ .fecha{padding:24px 12px}
+ .bio img{flex:0 1 460px}
+ .pista img{height:clamp(300px,56vh,520px)}
+ .acordes{max-width:960px;margin:0 auto}
+}
 </style>
 </head>
 <body>
@@ -212,16 +224,18 @@ h2{font:400 clamp(40px,6vw,72px)/1.08 'Clash Display',system-ui,sans-serif!impor
 
 <section id="video">
 <h2>Videos</h2>
-<figure class="vid"><div class="video"><iframe src="https://www.youtube-nocookie.com/embed/T0ZYxSE1W5s" title="GUADA — LA VIDA ft. Kevin Johansen" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+<div class="videos-grid">
+<figure class="vid"><div class="video"><iframe id="yt1" src="https://www.youtube-nocookie.com/embed/T0ZYxSE1W5s?enablejsapi=1&amp;origin=https://guada.me" title="GUADA — LA VIDA ft. Kevin Johansen" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
 <figcaption>LA VIDA ft. Kevin Johansen — videoclip oficial</figcaption></figure>
-<figure class="vid"><div class="video"><iframe src="https://www.youtube-nocookie.com/embed/Z0RVGu_mt3U" title="GUADA — Los días inmortales ft. Quique González" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+<figure class="vid"><div class="video"><iframe id="yt2" src="https://www.youtube-nocookie.com/embed/Z0RVGu_mt3U?enablejsapi=1&amp;origin=https://guada.me" title="GUADA — Los días inmortales ft. Quique González" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
 <figcaption>LOS DÍAS INMORTALES ft. Quique González — videoclip oficial</figcaption></figure>
+</div>
 <p class="centro"><a class="btn" href="https://www.youtube.com/@guadaoficialok" target="_blank" rel="noopener">Ver en YouTube</a></p>
 </section>
 
 <section id="escuchar">
 <h2>Escuchar</h2>
-<iframe class="spotify" src="https://open.spotify.com/embed/artist/7DQKTS3zA63QhllsHFT2UN" title="GUADA en Spotify" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+<div class="spotify-caja"><div id="spotify-embed"></div></div>
 </section>
 
 <section id="textos">
@@ -1356,7 +1370,22 @@ var els=document.querySelectorAll('section, .news, footer, .fecha, .merch li, .a
 if('IntersectionObserver' in window&&!reduce){var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('visto');io.unobserve(en.target);}})},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
  els.forEach(function(el,i){el.classList.add('revela');el.style.transitionDelay=(el.matches('.fecha,.fotos img,.merch li,.acordes details')?(Array.prototype.indexOf.call(el.parentNode.children,el)%10)*70:0)+'ms';io.observe(el);});}
 })();
-document.addEventListener('play',function(e){document.querySelectorAll('audio').forEach(function(a){if(a!==e.target)a.pause()})},true);
+
+/* Un solo audio a la vez: audios, YouTube y Spotify */
+(function(){
+ var players=[],spotify=null;
+ function pausarTodo(excepto){
+  document.querySelectorAll('audio').forEach(function(a){if(a!==excepto)a.pause()});
+  players.forEach(function(p){if(p!==excepto&&p.pauseVideo){try{if(p.getPlayerState&&p.getPlayerState()===1)p.pauseVideo()}catch(e){}}});
+  if(spotify&&spotify!==excepto){try{spotify.pause()}catch(e){}}
+ }
+ document.addEventListener('play',function(e){if(e.target.tagName==='AUDIO')pausarTodo(e.target)},true);
+ window.onYouTubeIframeAPIReady=function(){['yt1','yt2'].forEach(function(id){if(!document.getElementById(id))return;var p=new YT.Player(id,{events:{onStateChange:function(ev){if(ev.data===1)pausarTodo(p)}}});players.push(p);});};
+ var t=document.createElement('script');t.src='https://www.youtube.com/iframe_api';document.head.appendChild(t);
+ window.onSpotifyIframeApiReady=function(IFrameAPI){var el=document.getElementById('spotify-embed');if(!el)return;IFrameAPI.createController(el,{uri:'spotify:artist:7DQKTS3zA63QhllsHFT2UN',width:'100%',height:380},function(c){spotify=c;c.addListener('playback_update',function(e){if(e.data&&e.data.isPaused===false)pausarTodo(c)});});};
+ var sp=document.createElement('script');sp.src='https://open.spotify.com/embed/iframe-api/v1';sp.async=true;document.head.appendChild(sp);
+})();
+
 (function(){var p=document.querySelector('.pista');if(!p)return;function paso(d){var im=p.querySelector('img');var w=im?im.getBoundingClientRect().width+12:p.clientWidth;var fin=p.scrollLeft+p.clientWidth>=p.scrollWidth-5;if(d>0&&fin)p.scrollTo({left:0});else if(d<0&&p.scrollLeft<5)p.scrollTo({left:p.scrollWidth});else p.scrollBy({left:d*w});}
 document.querySelector('.flecha.prev').onclick=function(){paso(-1)};document.querySelector('.flecha.next').onclick=function(){paso(1)};
 var t=setInterval(function(){paso(1)},5000);p.addEventListener('pointerdown',function(){clearInterval(t)});document.querySelectorAll('.flecha').forEach(function(b){b.addEventListener('click',function(){clearInterval(t)})});})();
