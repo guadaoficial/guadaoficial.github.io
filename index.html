@@ -190,6 +190,10 @@ h2{font:400 clamp(40px,6vw,72px)/1.08 'Clash Display',system-ui,sans-serif!impor
  .pista img{height:clamp(300px,56vh,520px)}
  .acordes{max-width:960px;margin:0 auto}
 }
+.compartir{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;background:none;border:1px solid var(--linea);color:var(--gris);font:inherit;font-size:11px;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:color .3s,border-color .3s,box-shadow .3s}
+.compartir:hover{color:var(--glow);border-color:var(--glow)}
+.compartir.ok{color:var(--glow);border-color:var(--glow);box-shadow:0 0 14px rgba(43,43,255,.5)}
+.fecha.destacada{background:rgba(43,43,255,.12);box-shadow:inset 3px 0 0 var(--glow)}
 </style>
 </head>
 <body>
@@ -209,16 +213,16 @@ h2{font:400 clamp(40px,6vw,72px)/1.08 'Clash Display',system-ui,sans-serif!impor
 <h2>gira ldi 2027</h2>
 <p class="kicker">Nuevo disco en marzo · Gira por España y América Latina</p>
 <ul class="fechas">
-<li class="fecha"><div><p class="dia">04 FEB 2027</p><p>Mister Witt</p></div><p class="lugar">Cartagena, España</p><a class="btn" href="https://compralaentrada.com/event/guada-cartagena-2027" target="_blank" rel="noopener">Entradas</a></li>
-<li class="fecha"><div><p class="dia">05 FEB 2027</p><p>Café de Alba</p></div><p class="lugar">Murcia, España</p><a class="btn" href="https://ticketandroll.com/evento/guada-en-murcia-gira-los-dias-inmortales-5-de-febrero-2027-cafe-de-alba" target="_blank" rel="noopener">Entradas</a></li>
-<li class="fecha"><div><p class="dia">05 MAR 2027</p><p>Fundación El Círculo</p></div><p class="lugar">Burgos, España</p><span class="pronto">Entradas pronto</span></li>
-<li class="fecha"><div><p class="dia">11 MAR 2027</p><p>Café Berlín</p></div><p class="lugar">Madrid, España</p><a class="btn" href="https://cafeberlinentradas.com/events/guada-presentacion-de-los-dias-inmortales" target="_blank" rel="noopener">Entradas</a></li>
-<li class="fecha"><div><p class="dia">16 MAR 2027</p><p>Quality</p></div><p class="lugar">Córdoba, Argentina</p><a class="btn" href="https://qualitycenter.com/shows/guada/" target="_blank" rel="noopener">Entradas</a></li>
-<li class="fecha"><div><p class="dia">20 MAR 2027</p><p>La Tangente</p></div><p class="lugar">Buenos Aires, Argentina</p><a class="btn" href="https://tickets.latangente.com.ar/musica/guada-presentando-los-d-as-inmortales-" target="_blank" rel="noopener">Entradas</a></li>
-<li class="fecha"><div><p class="dia">07 ABR 2027</p><p>Mardi Gras</p></div><p class="lugar">A Coruña, España</p><a class="btn" href="https://ticketandroll.com/evento/guada-en-a-coruna-gira-los-dias-inmortales-sala-mardi-gras-7-de-abril-2027" target="_blank" rel="noopener">Entradas</a></li>
-<li class="fecha"><div><p class="dia">08 ABR 2027</p><p>Casa das Crechas</p></div><p class="lugar">Santiago, España</p><a class="btn" href="https://ticketandroll.com/evento/guada-en-santiago-de-compostela-gira-los-dias-inmortales-8-de-abril-2027-casa-das-crechas" target="_blank" rel="noopener">Entradas</a></li>
-<li class="fecha"><div><p class="dia">09 ABR 2027</p><p>Auriense</p></div><p class="lugar">Ourense, España</p><a class="btn" href="https://ticketandroll.com/evento/guada-en-ourense-gira-los-dias-inmortales-9-de-abril-2027-cafe-cultural-auriense" target="_blank" rel="noopener">Entradas</a></li>
-<li class="fecha"><div><p class="dia">22 OCT 2027</p><p>Lady Drama</p></div><p class="lugar">Sevilla, España</p><span class="pronto">Entradas pronto</span></li>
+<li class="fecha" id="cartagena"><div><p class="dia">04 FEB 2027</p><p>Mister Witt</p></div><p class="lugar">Cartagena, España</p><a class="btn" href="https://compralaentrada.com/event/guada-cartagena-2027" target="_blank" rel="noopener">Entradas</a><button class="compartir" type="button" data-link="https://guada.me/cartagena" aria-label="Copiar link de la fecha de Cartagena">🔗<span>link</span></button></li>
+<li class="fecha" id="murcia"><div><p class="dia">05 FEB 2027</p><p>Café de Alba</p></div><p class="lugar">Murcia, España</p><a class="btn" href="https://ticketandroll.com/evento/guada-en-murcia-gira-los-dias-inmortales-5-de-febrero-2027-cafe-de-alba" target="_blank" rel="noopener">Entradas</a><button class="compartir" type="button" data-link="https://guada.me/murcia" aria-label="Copiar link de la fecha de Murcia">🔗<span>link</span></button></li>
+<li class="fecha" id="burgos"><div><p class="dia">05 MAR 2027</p><p>Fundación El Círculo</p></div><p class="lugar">Burgos, España</p><span class="pronto">Entradas pronto</span><button class="compartir" type="button" data-link="https://guada.me/burgos" aria-label="Copiar link de la fecha de Burgos">🔗<span>link</span></button></li>
+<li class="fecha" id="madrid"><div><p class="dia">11 MAR 2027</p><p>Café Berlín</p></div><p class="lugar">Madrid, España</p><a class="btn" href="https://cafeberlinentradas.com/events/guada-presentacion-de-los-dias-inmortales" target="_blank" rel="noopener">Entradas</a><button class="compartir" type="button" data-link="https://guada.me/madrid" aria-label="Copiar link de la fecha de Madrid">🔗<span>link</span></button></li>
+<li class="fecha" id="cordoba"><div><p class="dia">16 MAR 2027</p><p>Quality</p></div><p class="lugar">Córdoba, Argentina</p><a class="btn" href="https://qualitycenter.com/shows/guada/" target="_blank" rel="noopener">Entradas</a><button class="compartir" type="button" data-link="https://guada.me/cordoba" aria-label="Copiar link de la fecha de Córdoba">🔗<span>link</span></button></li>
+<li class="fecha" id="buenosaires"><div><p class="dia">20 MAR 2027</p><p>La Tangente</p></div><p class="lugar">Buenos Aires, Argentina</p><a class="btn" href="https://tickets.latangente.com.ar/musica/guada-presentando-los-d-as-inmortales-" target="_blank" rel="noopener">Entradas</a><button class="compartir" type="button" data-link="https://guada.me/buenosaires" aria-label="Copiar link de la fecha de Buenos Aires">🔗<span>link</span></button></li>
+<li class="fecha" id="coruna"><div><p class="dia">07 ABR 2027</p><p>Mardi Gras</p></div><p class="lugar">A Coruña, España</p><a class="btn" href="https://ticketandroll.com/evento/guada-en-a-coruna-gira-los-dias-inmortales-sala-mardi-gras-7-de-abril-2027" target="_blank" rel="noopener">Entradas</a><button class="compartir" type="button" data-link="https://guada.me/coruna" aria-label="Copiar link de la fecha de A Coruña">🔗<span>link</span></button></li>
+<li class="fecha" id="santiago"><div><p class="dia">08 ABR 2027</p><p>Casa das Crechas</p></div><p class="lugar">Santiago, España</p><a class="btn" href="https://ticketandroll.com/evento/guada-en-santiago-de-compostela-gira-los-dias-inmortales-8-de-abril-2027-casa-das-crechas" target="_blank" rel="noopener">Entradas</a><button class="compartir" type="button" data-link="https://guada.me/santiago" aria-label="Copiar link de la fecha de Santiago">🔗<span>link</span></button></li>
+<li class="fecha" id="ourense"><div><p class="dia">09 ABR 2027</p><p>Auriense</p></div><p class="lugar">Ourense, España</p><a class="btn" href="https://ticketandroll.com/evento/guada-en-ourense-gira-los-dias-inmortales-9-de-abril-2027-cafe-cultural-auriense" target="_blank" rel="noopener">Entradas</a><button class="compartir" type="button" data-link="https://guada.me/ourense" aria-label="Copiar link de la fecha de Ourense">🔗<span>link</span></button></li>
+<li class="fecha" id="sevilla"><div><p class="dia">22 OCT 2027</p><p>Lady Drama</p></div><p class="lugar">Sevilla, España</p><span class="pronto">Entradas pronto</span><button class="compartir" type="button" data-link="https://guada.me/sevilla" aria-label="Copiar link de la fecha de Sevilla">🔗<span>link</span></button></li>
 </ul>
 </section>
 
@@ -1397,6 +1401,16 @@ setTimeout(ciclo,2600);
 var hs=document.querySelectorAll('h2');setInterval(function(){var vis=[].filter.call(hs,function(h){var r=h.getBoundingClientRect();return r.top<innerHeight&&r.bottom>0});if(vis.length&&Math.random()<.6)parpadea(vis[Math.floor(Math.random()*vis.length)]);},3200);
 })();
 (function(){var b=document.querySelector('.arriba');if(!b)return;function f(){b.classList.toggle('ver',scrollY>innerHeight*.8)}addEventListener('scroll',f,{passive:true});f();b.addEventListener('click',function(e){e.preventDefault();scrollTo({top:0,behavior:'smooth'})});})();
+(function(){
+ document.querySelectorAll('.compartir').forEach(function(b){b.addEventListener('click',function(){
+  var url=b.dataset.link, txt=b.querySelector('span');
+  function hecho(){b.classList.add('ok');txt.textContent='copiado';setTimeout(function(){b.classList.remove('ok');txt.textContent='link'},2200)}
+  if(navigator.share&&matchMedia('(pointer:coarse)').matches){navigator.share({title:'GUADA · gira LDI 2027',url:url}).catch(function(){});return;}
+  if(navigator.clipboard){navigator.clipboard.writeText(url).then(hecho,function(){prompt('Copiá el link:',url)})}else{prompt('Copiá el link:',url)}
+ })});
+ function marcar(){var id=location.hash.slice(1);var el=id&&document.getElementById(id);if(el&&el.classList.contains('fecha')){document.querySelectorAll('.fecha.destacada').forEach(function(x){x.classList.remove('destacada')});el.classList.add('destacada');el.classList.add('visto');setTimeout(function(){el.scrollIntoView({block:'center'})},300)}}
+ addEventListener('hashchange',marcar);marcar();
+})();
 </script>
 </body>
 </html>
